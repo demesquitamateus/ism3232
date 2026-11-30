@@ -17,13 +17,13 @@ change_requests: number INTEGER PRIMARY KEY AUTOINCREMENT, holding_id TEXT NOT N
 
 ## Lookup tools (at least two)
 look_up_player(name): Reads one row of players and returns the position, the current share price, and how many shares are available. Example question: "What is Stephen Curry trading at?"
-look_up_holding(holding_id): Reads one row of holdings and returns the owner, the player, and how many shares are held. Example question: "How many shares do I own in holding H100?"
+look_up_holding(holding_id): Reads one row of holdings and returns the player and how many shares are held. Example question: "How many shares do I own in holding H100?"
 
 ## Change tool (at least one)
 request_position_change(holding_id, new_shares): Files a request for staff to set a holding to a new number of shares (raising it is a buy, lowering it is a sell). Staff approve or reject it on the Staff tab. Approving sets holdings.shares to the new value and marks the request approved.
 
 ## Handoff rule
-Words: deposit, withdraw, card, bank, wager, gamble   Why a person must handle these: card and bank details must never reach the model, and anything about real money or gambling is outside this play-money market and needs a person.
+Words: deposit, deposits, withdraw, withdrawal, card, cards, bank, wager, wagering, gamble, gambling   Why a person must handle these: card and bank details must never reach the model, and anything about real money or gambling is outside this play-money market and needs a person.
 
 ## Data it never stores
 Card numbers and bank account numbers (and they are never sent to the model).
