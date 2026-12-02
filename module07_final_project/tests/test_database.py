@@ -62,3 +62,28 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.find_holding(db_file, "H100")["shares"] == 10
     assert database.approve_request(db_file, 1) == "Request 1 is already rejected."
     assert database.find_holding(db_file, "H100")["shares"] == 10
+
+
+def test_shares_by_player_adds_up_each_player(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.shares_by_player(db_file)
+    assert report == [
+        {"player": "Giannis Antetokounmpo", "total_shares": 6},
+        {"player": "Jayson Tatum", "total_shares": 20},
+        {"player": "LeBron James", "total_shares": 8},
+        {"player": "Luka Doncic", "total_shares": 12},
+        {"player": "Nikola Jokic", "total_shares": 5},
+        {"player": "Stephen Curry", "total_shares": 10},
+    ]
+
+
+def test_set_player_price(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_player_price(db_file, "Stephen Curry", 150.25)
+    assert database.find_player(db_file, "Stephen Curry")["price"] == 150.25
+
+
+def test_set_player_price_leaves_other_players_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    database.set_player_price(db_file, "Stephen Curry", 150.25)
+    assert database.find_player(db_file, "Jayson Tatum")["price"] == 130.4

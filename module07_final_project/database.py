@@ -113,3 +113,22 @@ def reject_request(db_file, number):
     sql = "UPDATE change_requests SET status = 'rejected' WHERE number = ?"
     change(db_file, sql, (number,))
     return f"Request {number} rejected."
+
+
+def all_players(db_file):
+    """Return every player, in name order."""
+    return query_all(db_file, "SELECT * FROM players ORDER BY name")
+
+
+def shares_by_player(db_file):
+    """Return how many shares are held in each player."""
+    sql = (
+        "SELECT player, SUM(shares) AS total_shares FROM holdings "
+        "GROUP BY player ORDER BY player"
+    )
+    return query_all(db_file, sql)
+
+
+def set_player_price(db_file, name, price):
+    """Set one player's price per share."""
+    change(db_file, "UPDATE players SET price = ? WHERE name = ?", (price, name))
