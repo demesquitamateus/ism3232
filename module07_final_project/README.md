@@ -1,6 +1,6 @@
 # Hardwood Exchange Support Agent
 
-[![Demo video] PLACEHOLDER
+[![Demo video](https://img.youtube.com/vi/AIRkNuu0jx4/0.jpg)](https://www.youtube.com/watch?v=AIRkNuu0jx4)
 
 ## What it does
 
