@@ -132,3 +132,14 @@ def shares_by_player(db_file):
 def set_player_price(db_file, name, price):
     """Set one player's price per share."""
     change(db_file, "UPDATE players SET price = ? WHERE name = ?", (price, name))
+
+
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS holdings")
+    conn.execute("DROP TABLE IF EXISTS players")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)

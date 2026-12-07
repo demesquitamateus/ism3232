@@ -87,3 +87,12 @@ def test_set_player_price_leaves_other_players_alone(tmp_path):
     db_file = make_db(tmp_path)
     database.set_player_price(db_file, "Stephen Curry", 150.25)
     assert database.find_player(db_file, "Jayson Tatum")["price"] == 130.4
+
+
+def test_reset_database_restores_the_sample_rows(tmp_path):
+    db_file = make_db(tmp_path)
+    database.add_change_request(db_file, "H100", "15")
+    database.approve_request(db_file, 1)
+    database.reset_database(db_file)
+    assert database.find_holding(db_file, "H100")["shares"] == 10
+    assert database.waiting_requests(db_file) == []
